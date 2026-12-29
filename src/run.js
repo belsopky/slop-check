@@ -134,6 +134,8 @@ export function repoPathOf(name, root, cwd, flag) {
 }
 
 export function makePathFilter(root, cwd, paths = []) {
+  // Filter out empty path strings (e.g. from --path "")
+  paths = paths.filter((p) => p.trim() !== '');
   if (paths.length === 0) return () => true;
   const base = resolve(physicalPath(root));
   const patterns = paths.map((value) => resolve(physicalPath(cwd), value).split(sep).join('/'));
